@@ -1,6 +1,6 @@
 //! Named `KSDATAFORMAT_SUBTYPE_*` GUID catalogue.
 //!
-//! A [`crate::waveformat::WAVEFORMATEXTENSIBLE`] descriptor names its
+//! A `crate::waveformat::WAVEFORMATEXTENSIBLE` descriptor names its
 //! codec by a 128-bit `SubFormat` GUID rather than the legacy 16-bit
 //! `wFormatTag`. The [`crate::waveformat`] module already resolves the
 //! `DEFINE_WAVEFORMATEX_GUID`-template subtypes (whose `Data1` low word
