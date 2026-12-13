@@ -6,7 +6,7 @@
 //! plus its payload length so the consumer can:
 //!
 //! - read the body bytes via [`Walker::read_body`] (consuming the
-//!     walker's current position), or
+//!   walker's current position), or
 //! - seek to it later (the absolute offset is recorded), or
 //! - skip it via [`Walker::skip`] and continue iterating siblings.
 //!
@@ -22,18 +22,18 @@
 //!
 //! - Each child header is read from the current position; its
 //!   payload + pad-byte must fit within the remaining parent budget.
-//!     An over-reported `ckSize` is rejected as
-//!     `Error::invalid("RIFF: chunk overflows parent")` — not silently
-//!     truncated.
+//!   An over-reported `ckSize` is rejected as
+//!   `Error::invalid("RIFF: chunk overflows parent")` — not silently
+//!   truncated.
 //! - At the end-of-parent boundary, [`Walker::read_next`] returns
-//!     `Ok(None)`. A clean EOF before the budget is satisfied is an
-//!     `Error::invalid("RIFF: truncated parent")` since the parent's
-//!     `ckSize` lied about how much payload it contained.
+//!   `Ok(None)`. A clean EOF before the budget is satisfied is an
+//!   `Error::invalid("RIFF: truncated parent")` since the parent's
+//!   `ckSize` lied about how much payload it contained.
 //! - Group children (`RIFF`/`LIST`) keep their `is_group()` bit set
-//!     on the [`ChunkRef`]; the consumer that wants to descend reads
-//!     the inner form type with [`Walker::read_inner_form_type`] and
-//!     constructs a child [`Walker`] over `payload_len - 4` bytes
-//!     starting just past the form-type word.
+//!   on the [`ChunkRef`]; the consumer that wants to descend reads
+//!   the inner form type with [`Walker::read_inner_form_type`] and
+//!   constructs a child [`Walker`] over `payload_len - 4` bytes
+//!   starting just past the form-type word.
 //!
 //! ## 64-bit (`RF64` / `BW64`) entry points
 //!
@@ -94,13 +94,13 @@ impl ChunkRef {
 /// Construction options:
 ///
 /// - [`Walker::open_root`] reads the outer `RIFF` chunk header from
-///     offset 0, validates the FourCC, and returns the walker
-///     positioned just past the 4-byte form-type word so the next
-///     call to [`Walker::read_next`] yields the first top-level
-///     child.
+///   offset 0, validates the FourCC, and returns the walker
+///   positioned just past the 4-byte form-type word so the next
+///   call to [`Walker::read_next`] yields the first top-level
+///   child.
 /// - [`Walker::open_within`] starts a walker over an arbitrary
-///     already-validated parent — handy for descending into a `LIST`
-///     sub-tree without re-reading its outer header.
+///   already-validated parent — handy for descending into a `LIST`
+///   sub-tree without re-reading its outer header.
 #[derive(Debug)]
 pub struct Walker<'r, R: Read + Seek + ?Sized> {
     inner: &'r mut R,

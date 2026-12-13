@@ -142,7 +142,7 @@
 //! ## Clean-room sources
 //!
 //! - `docs/container/riff/metadata/microsoft-riffmci.pdf` §1-2 — IBM
-//!   + Microsoft, *Multimedia Programming Interface and Data
+//!   and Microsoft, *Multimedia Programming Interface and Data
 //!   Specifications 1.0*, August 1991.
 //! - `docs/container/riff/metadata/ms-xaudio2-riff.html` — Microsoft
 //!   Learn, modern reformulation of the same wire layout for the
